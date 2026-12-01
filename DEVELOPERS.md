@@ -227,7 +227,7 @@ in Python and as an extra field in JavaScript.
 | `priority` | `interactive` (the default), `normal`, or `background` for work that can wait. Background requests wait for everyone else and pause on battery or when the Mac is hot. |
 | `session_id` | A name for an ongoing conversation. Localist keeps its context ready, so the next turn can start sooner. |
 | `keep_warm_seconds` | Keeps the model awake this long after your request, instead of the usual five minutes. |
-| `reasoning` | `"on"` lets a model that can think it through do so. Its thinking arrives as `reasoning_content`. |
+| `reasoning` | Omit this option to let Inkling choose when to think. Its thinking streams as `reasoning_content` and its answer as `content`. Use `"off"` or the `fast` alias for a direct answer without a thinking block. Use `"on"` to request thinking on models that advertise it. |
 
 Every reply also carries an `x_hub` object: the model that answered (`resolved_model`), the name
 you asked for (`alias`), time to the first word (`ttft_ms`) and `tokens_per_second`.

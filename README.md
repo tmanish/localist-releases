@@ -80,11 +80,11 @@ The Models page pins **Best Pick** first, then lists tested chat models by measu
 | Granite 4 | IBM | Quick, focused answers and writing. The lightest of these. |
 | Ornith 1.5 | Ornith AI | Coding and work that takes many steps with tools. Text only. |
 | Nemotron 3.5 Bolt E4B | NVIDIA | Text chat and reasoning. |
-| Inkling 2 Mini | Thinking Machines Lab | Download 9.14 GB for text chat. Choose **Add vision · 639 MB** on the model card to ask about screenshots and photos. Text, images and the reply share 2,048 tokens. Memory is tight on a 16 GB Mac. |
+| Inkling 2 Mini | Thinking Machines Lab | New downloads use Q2 (9.14 GB) on 16 GB Macs and IQ3_XXS (11.66 GB) on Macs with 24 GB or more. Choose **Add vision · 639 MB** on the model card to ask about screenshots and photos. Text, images and the reply share 2,048 tokens. Memory is tight on a 16 GB Mac. |
 | Qwen3 Embedding | Alibaba | Not a chat model: it finds the parts of long documents that answer a question. |
 
 Choose **Download** on a card, or browse Hugging Face and paste a supported model page
-into **Models → Add from link**. Localist downloads the pinned model files and verifies them.
+into **Models → Add from link**. For a public MLX text model outside the catalog, choose **Check compatibility** to see its download size and tool support. Localist downloads the pinned model files and verifies them.
 [Browse Hugging Face](https://huggingface.co/models)
 
 Smaller versions are there for Macs with less memory to spare. One chat model is awake at a
@@ -94,7 +94,7 @@ completion comes about 1.6 times as fast.
 
 ## Coming soon
 
-Two sidebar entries show what is planned. **Always on Agent** will help with tasks in folders you choose. **Teach your model** will let you ask questions about your documents, code repositories, and datasets, and teach a supported model from examples you review. Both entries carry a **Soon** badge in version 0.1.5.
+Two sidebar entries show what is planned. **Always on Agent** will help with tasks in folders you choose. **Teach your model** will let you ask questions about your documents, code repositories, and datasets, and teach a supported model from examples you review. Both entries carry a **Soon** badge.
 
 ## Privacy
 

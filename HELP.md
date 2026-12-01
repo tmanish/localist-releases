@@ -110,17 +110,17 @@ To get the memory back right away, open the menu and choose **Put to sleep**.
 The **Models** page downloads files from the [Hugging Face model directory](https://huggingface.co/models).
 **Best Pick** stays first. **Tested in Localist** lists variants that ran on a 24 GB Apple silicon Mac. Chat speed is the median output tokens per second across three warm replies. An embedding model has its own task and follows the tested chat models.
 
-**Untested in Localist** lists the remaining variants by published MMLU-Pro accuracy for their upstream models. Evaluation settings vary and quantization can change accuracy. Models without a recorded score follow the scored models. The fit badge uses the model size and context length.
+**Untested in Localist** lists the remaining variants by published MMLU-Pro accuracy for their upstream models. Evaluation settings vary and quantization can change accuracy. Models without a recorded score follow the scored models. The fit badge uses the model size and context length. Cards give the approximate parameter count for the publisher’s model before quantization. Where the publisher distinguishes effective or active parameters, the card shows both counts. Download size and estimated memory are listed separately.
 
 1. Choose **Browse Hugging Face** to open the directory in your browser. Each card’s **Model on Hugging Face** link opens the exact download repository.
 2. Copy the publisher’s model page or its supported download repository URL. In Localist, open **Models → Add from link** and paste it.
-3. Check the variant and download size, then choose **Download**. You can also choose **Download** directly on a card.
+3. For a model outside the catalog, choose **Check compatibility**. The preview shows its download size and whether coding apps can use tool calls. Choose **Download** to install the reviewed version. You can also choose **Download** directly on a card.
 
-For **Inkling 2 Mini**, download the 9.14 GB text model, choose **Use this one**, and open **Chat**. To ask about a screenshot or photo, choose **Add vision · 639 MB** on its model card. When **Sees images** appears, attach the image in Chat and ask your question. Choose **Remove vision download** in the card’s **…** menu to keep just the text model.
+For **Inkling 2 Mini**, check the download size on its model card, download it, choose **Use this one**, and open **Chat**. In **Everyday help**, Inkling chooses whether to think before answering. Choose **Quick replies** for a direct answer. To ask about a screenshot or photo, choose **Add vision · 639 MB** on its model card. When **Sees images** appears, attach the image in Chat and ask your question. Choose **Remove vision download** in the card’s **…** menu to keep just the text model.
 
 Inkling shares its 2,048-token limit between your conversation, images and reply. Crop a screenshot to the area you want to read, especially when the text is small.
 
-Localist installs versions listed in its catalog. Some MLX conversions are published by community organizations.
+The publisher’s page can match a different download repository, such as an MLX conversion for Gemma or a GGUF download for Inkling. The dialog shows the exact repository before you download. For a file or revision link, choose **Check** to inspect the repository’s default version. For models outside the catalog, paste the public MLX conversion with complete safetensors weights and a chat template. Localist checks the architecture against its bundled text engine. An imported model appears under its repository ID in compatible coding apps after installation.
 The app pins the revision and checks the downloaded files. Choose **On this Mac** to see downloads and installed models. **All models** keeps each card in place as you download or remove its files.
 
 Your models are kept in the **Localist Models** folder in your home folder. To open it, click

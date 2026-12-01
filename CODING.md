@@ -77,10 +77,10 @@ values above. The menus in these apps move from version to version; the values s
   conversation ready.
 - **One thing at a time.** One model answers at a time, so a coding app and a chat take turns.
   The coding app waits its turn; it doesn't fail.
-- **Keep the context modest.** Models get 32,000 tokens of context. If the app lets you set a
-  context length, use 32768 or less. Very large files are better attached a part at a time.
+- **Match the app to the model.** Install a catalog model or check a public MLX chat checkpoint in **Models → Add from link**. Choose **Copy model ID** from the installed card’s **…** menu and paste it into your coding client. A model with **Chat** can answer coding questions. For a client that calls tools, choose a model marked **Uses tools**, such as Qwen 3.5 or Gemma 4. The embedding model supports document search.
+- **Keep the context modest.** Each model has its own working context. Large files, tool definitions, and the reply share that space.
 - **Agents that edit files** send long instructions and many tools with every request. They
-  work, but a small model follows them less reliably than a large hosted one. For those, use
+  need tool support, and a small model can miss steps. For those, use
   the largest model that fits your Mac.
 
 ## If it doesn't connect
