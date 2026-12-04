@@ -3,6 +3,15 @@
   <channel>
     <title>Localist</title>
     <item>
+      <title>Localist 1.0</title>
+      <pubDate>Fri, 04 Dec 2026 21:59:49 +0000</pubDate>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/tmanish/localist-releases/releases/tag/v1.0</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/tmanish/localist-releases/releases/download/v1.0/Localist-1.0-12.dmg" length="39218296" type="application/octet-stream" sparkle:edSignature="vlCo0WYGUZwtXYUk55VW6Ls3Fd5CV9HUhtXrOzUeXzdEBHmoYM6WRvnDQEIxWG7HE4SKdstRI5wrxNll2x1+Cw=="/>
+    </item>
+    <item>
       <title>Localist 0.1.9</title>
       <pubDate>Tue, 01 Dec 2026 02:38:27 +0000</pubDate>
       <sparkle:version>11</sparkle:version>
