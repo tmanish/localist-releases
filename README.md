@@ -69,8 +69,9 @@ other apps need the room. When it does something on its own, it tells you why.
   sleep after five quiet minutes, giving its memory back.
 - **Your apps come first.** If memory runs low, the model steps aside before anything else
   slows down. Requests wait their turn and pick up again when there's room.
-- **Leaves room to spare.** Localist never takes more than a safe share of your memory, a little
-  under 10 GB on a 16 GB Mac.
+- **Leaves room to spare.** Localist stays within a safe share of your memory—about 9.6 GB (60%)
+  on a 16 GB Mac, scaling automatically up to 70–75% with larger KV conversation caches on 24 GB,
+  32 GB, and 48 GB+ Macs.
 - **Easy on battery and heat.** Work that can wait pauses while you're on battery or when your
   Mac gets hot.
 - **Explains itself.** Every automatic step comes with a plain reason, like "Put Qwen 3.5 to
@@ -94,10 +95,10 @@ Choose **Download** on a card, or browse Hugging Face and paste a supported mode
 into **Models → Add from link**. For a public MLX text model outside the catalog, choose **Check compatibility** to see its download size and tool support. Localist downloads the pinned model files and verifies them.
 [Browse Hugging Face](https://huggingface.co/models)
 
-Smaller versions are there for Macs with less memory to spare. One chat model is awake at a
-time, with the small embedding model beside it when there's room, and switching takes a few
-seconds. Qwen 3.5 and Ornith also carry a small helper that guesses the next word, so code
-completion comes about 1.6 times as fast.
+Smaller versions are there for Macs with less memory to spare. On 16–24 GB Macs one chat model is
+awake at a time (with the small embedding model beside it when there's room), while 32 GB+ Macs
+can keep two models warm side by side. Qwen 3.5 and Ornith also carry a small helper that guesses
+the next word, so code completion comes about 1.6 times as fast.
 
 ## Teach your model: Hybrid RAG + On-Device LoRA
 
@@ -130,8 +131,8 @@ Localist pairs **local hybrid retrieval (RAG)** with **on-device LoRA fine-tunin
 ## Privacy
 
 What you type and every answer stay on your Mac. Nothing about you or how you use the app is
-collected. Localist goes online for one thing: downloading the models you choose from Hugging
-Face, where their makers publish them.
+collected. Localist goes online only to download the models you choose from Hugging Face (where
+their makers publish them) and to check GitHub once a day for app updates.
 
 Only apps on your Mac can talk to Localist. Other computers on your network can't reach it, and
 neither can the websites you visit. [PRIVACY.md](PRIVACY.md) spells out what Localist keeps on
@@ -188,8 +189,8 @@ the model names to ask for, and what to expect when Localist is busy.
 - [Coding apps](CODING.md)
 - [Privacy](PRIVACY.md)
 - [For developers](DEVELOPERS.md)
-- In the app: click the gear in the Localist menu, then choose Localist Help, Privacy or For
-  Developers.
+- In the app: click the gear in the Localist menu, then choose Help, Privacy, Use with Coding
+  Apps, or For Developers.
 
 ## Feedback
 
