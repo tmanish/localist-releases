@@ -70,8 +70,7 @@ values above. The menus in these apps move from version to version; the values s
 
 ## Getting good results
 
-- **Use `auto`.** Localist picks the installed model that suits the job. To pin one, use its
-  name from the Models page.
+- **Use `auto` — or a custom model you taught.** Localist picks the installed model that suits the job when you use `auto`. To pin a specific model—including a custom domain model you trained in **Teach your model** (once **Share with coding apps** is enabled on it)—copy its model ID (such as `localist/my-system`) and paste it into your coding app, or choose **Make default** so `auto` routes to it automatically.
 - **Give it a moment the first time.** A sleeping model takes a few seconds to wake. After
   that, each turn of the same conversation starts faster, because Localist keeps the
   conversation ready.

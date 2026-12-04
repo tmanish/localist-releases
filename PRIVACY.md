@@ -38,23 +38,13 @@ for individual apps is planned.
 
 ## What Localist keeps on your Mac
 
-- **Your models**, in the Localist Models folder in your home folder.
+- **Your models** (and any custom adapters you train on your Mac), in the Localist Models folder in your home folder.
 - **Your choices**, such as Open at Login and the settings in Settings.
-- **Your chats** from the Chat page, the last 30, so they're still there after a restart. They're
-  in `~/Library/Application Support/Localist/Chats`, with your user account's file permissions. Turn off **Keep my chats** in
-  Settings to close the current chat and delete saved transcripts and their attachments.
-  Localist reports an error if it cannot remove the files.
-- **A short log** of what Localist's service did: models woken and put to sleep, downloads,
-  errors. It never contains what you or your apps wrote, or any answer.
-- **A cache of other apps' recent conversations.** When a model that reads text only
-  (Ornith or Granite) goes to sleep, what it had worked out from an app's conversation is saved,
-  so the app's next message doesn't make it read everything again. Each file holds the words of
-  that conversation in the model's own numbering. They're in Localist's Caches folder in your
-  Library, accessible to processes with your user account's file permissions. The service
-  reuses an entry for up to 24 hours and removes it when read. At startup and after writing a
-  cache, it removes expired entries and trims the oldest files to a 2 GB total. An idle or
-  stopped service can leave expired files on disk until the next cleanup. Localist's own menu bar and Chat
-  page use memory for this cache.
+- **Your chats** from the Chat page (the last 30 by default, or 10, 100, 500, or Unlimited in Settings), so they're still there after a restart. Transcripts and content-addressed image attachments live in `~/Library/Application Support/Localist/Chats` (`0600` user-only permissions). Use **Temporary chat** (`⇧⌘N` or the eye icon in Chat) to chat without saving to history or memory, or turn off **Keep my chats** in Settings to delete saved transcripts and their attachments. Localist reports an error if it cannot remove the files.
+- **Your long-term Memory**, when **Memory** is turned on (on by default), in `~/Library/Application Support/Localist/Agent` (`0600` user-only permissions): past Chat messages, pinned notes, attached document excerpts, downscaled picture copies with on-device Vision text and local captions, and search vectors so future chats can recall what you worked on. Turn **Memory** off in Chat or Settings to pause saving and recall, forget individual recalled items from any reply, or choose **Forget all…** in Settings ▸ Memory to wipe the memory store completely.
+- **Your Collections and study items** from **Teach your model**, in `~/Library/Application Support/Localist/Collections` (`0600` user-only permissions): indexed passages, tables, file bookmarks, study items, and trained adapters derived from sources you explicitly add. Removing a source or collection deletes its indexed passages immediately. Custom models trained on your sources are private to Localist unless you turn on **Share with coding apps** for that model.
+- **A short log** of what Localist's service did: models woken and put to sleep, downloads, errors. It never contains what you or your apps wrote, or any answer.
+- **A cache of recent conversations.** When a model goes to sleep, what it worked out for recent text conversations (from connected apps and from saved Chat threads while **Keep my chats** is on) is saved in `~/Library/Caches/Localist`, with your user account's file permissions, so the next message doesn't make the model read everything again. Entries expire after 24 hours, are pruned on startup and writes within a 2 GB cap, and are deleted immediately when you delete a chat or clear saved chats. Menu-bar questions and Temporary chats keep their cache in memory only and never write it to disk.
 - **Recent activity**: which apps asked, how quickly the model answered, and what Localist did
   on its own. It's kept in memory only, so it's gone when Localist's service restarts.
 

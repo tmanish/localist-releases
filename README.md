@@ -40,6 +40,13 @@ other apps need the room. When it does something on its own, it tells you why.
 - **Ask about your documents.** Drop a PDF, Word or text file into Chat. A long one isn't cut
   off: Localist finds the parts that answer each question, by what they mean and not only the
   words they share with it.
+- **Teach a model your domain (Hybrid RAG + LoRA).** Index documents, OpenAPI/Proto/GraphQL/SQL
+  specs, git repositories, and CSV/TSV/JSONL datasets into local Collections for instant cited
+  answers (`[1]`), then fine-tune a lightweight on-device LoRA adapter you can use in Chat or
+  serve to coding apps on `127.0.0.1:42042/v1`.
+- **Remember across chats—or go off the record.** Local Memory indexes your past chats, pinned
+  notes, documents, and images on the Neural Engine with `[m1]` citations and one-click forget,
+  while **Temporary chat** (`⇧⌘N`) skips Memory, chat history, and disk caches completely.
 - **Use it from your coding app.** Point Xcode, VS Code, Zed or any app that speaks the OpenAI
   format at Localist for chat, edits and completion as you type. [CODING.md](CODING.md) has the
   steps.
@@ -92,9 +99,33 @@ time, with the small embedding model beside it when there's room, and switching 
 seconds. Qwen 3.5 and Ornith also carry a small helper that guesses the next word, so code
 completion comes about 1.6 times as fast.
 
-## Coming soon
+## Teach your model: Hybrid RAG + On-Device LoRA
 
-Two sidebar entries show what is planned. **Always on Agent** will help with tasks in folders you choose. **Teach your model** will let you ask questions about your documents, code repositories, and datasets, and teach a supported model from examples you review. Both entries carry a **Soon** badge.
+Localist pairs **local hybrid retrieval (RAG)** with **on-device LoRA fine-tuning and teacher distillation**, so a model can both *cite exact passages* from changing documents and *permanently internalize* your system specifications, schemas, terminology, and dataset conventions—without sending proprietary code or data off your Mac.
+
+### 1. Collections & Hybrid Retrieval (Instant Grounding)
+
+- **Structured ingestion:** Add Markdown, PDFs, Word documents, system specifications (OpenAPI/Swagger YAML & JSON, Protocol Buffers `.proto`, GraphQL schemas, SQL DDL), local git repositories pinned at `HEAD` (respecting `.gitignore`, skipping lockfiles and vendored trees, and chunking along file and symbol boundaries), or tabular datasets (`.csv`, `.tsv`, `.jsonl`, `.ndjson` loaded into typed SQLite tables alongside row passages).
+- **BM25 + dense vector fusion:** Queries run SQLite FTS5 BM25 lexical search alongside 1,024-dimensional dense embeddings (`Qwen3 Embedding`) and fuse rankings via Reciprocal Rank Fusion (RRF). Answers cite exact source passages inline (`[1]`, `[2]`), while numeric questions over imported tables run deterministic SQL aggregates (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`).
+- **Source staleness tracking:** Each collection maintains a deterministic fingerprint over its indexed sources and passages, flagging trained models automatically when underlying specs or datasets change.
+
+### 2. On-Device LoRA Fine-Tuning with Teacher Distillation
+
+- **MLX rank-16 LoRA adapters:** Fine-tunes Low-Rank Adaptation (**LoRA**) matrices (`rank = 16`, `scale = 2.0`, AdamW with `weightDecay = 0.01` and cosine warmup/decay) directly on Apple silicon Unified Memory across attention, Gated DeltaNet (GDN), and MLP projections on **Qwen 3.5** (4B & 9B) and **Granite 4**. Resulting adapters are compact (~20–45 MB) and stored separately from base weights.
+- **Multi-stage domain curriculum:** Automatically extracts API contracts, endpoints, and schema definitions (`.spec`), code signatures (`.signature`), structural heading-to-body pairs (`.pair`), multi-column supervised dataset mappings (`.csv`/`.tsv`/`.jsonl`), and grounded synthetic Q&A—preserving `<think>…</think>` trajectories on reasoning models so chain-of-thought capability stays intact.
+- **Catastrophic-forgetting protection:** Before gradient updates, Localist scores training prompts against the frozen base model to capture teacher token log-probabilities, combining supervised cross-entropy on domain answers with teacher logit distillation (KL regularization) so general coding, instruction following, and tool calling don't degrade.
+- **Foreground-aware training:** Runs inside `LocalistService` with upfront duration, step, and adapter-size estimates. Training pauses on battery by default and automatically checkpoints and yields the GPU whenever foreground Chat needs to answer—resuming seamlessly from the last step afterward.
+
+### 3. `<100 ms` Adapter Hot-Swap & Serving to Coding Apps
+
+- **First-class custom models:** Trained models appear at the top of **Models** under **Customized on this Mac** (`<Name> · Custom`) with trained/updated version stamps (`v1`, `v2`, …), optional standing system instructions, and side-by-side base vs. custom evaluation.
+- **Zero-reload hot-swap:** Switching between a base model and any of its custom adapters (`localist/<slug>`) swaps only the low-rank adapter tensors onto the already-loaded base weights in memory in `<100 ms`, keeping per-adapter KV prompt caches isolated.
+- **OpenAI API + server-side RAG:** Enable **Share with coding apps** on a custom model to serve `localist/<slug>` at `http://127.0.0.1:42042/v1/chat/completions` (Continue, Cline, Cursor, Zed, Xcode, or OpenAI SDKs)—or make it the default behind `auto`. When **Auto-ground with collection (RAG)** is enabled, Localist injects top hybrid-search `<collection>` passages and standing system instructions *server-side* on every API call, giving external coding agents both fine-tuned weights and live retrieval with zero client configuration. Apps can also query shared collections directly via `POST /hub/v1/collections/search`.
+
+## Long-term Memory & Temporary Chat
+
+- **Local cross-session Memory:** When enabled, Chat indexes past conversations, pinned notes, attached document chunks, and downscaled images (with Vision OCR and local image captions) in `~/Library/Application Support/Localist/Agent` (`0600` user-only permissions). Sentence embeddings run on the Apple Neural Engine (Core ML) alongside SQLite FTS5 so relevant context surfaces across sessions with inline `[m1]` citations and one-click cascading forget.
+- **Temporary chat (`⇧⌘N`):** Opens an off-the-record session that neither reads nor writes Memory, skips chat history persistence, and keeps KV conversation caches strictly in RAM.
 
 ## Privacy
 
@@ -145,10 +176,11 @@ http://127.0.0.1:42042/v1
 
 The official OpenAI SDKs for Python and JavaScript work as they are once you point them there,
 and so do most tools that let you set a custom server address. Streaming, tool calling, JSON
-that follows a schema, questions about images, completion as you type (`/v1/completions`) and
-text embeddings for search (`/v1/embeddings`) all work. [DEVELOPERS.md](DEVELOPERS.md) has
-examples in Python, JavaScript, Swift and curl, the model names to ask for, and what to expect
-when Localist is busy.
+that follows a schema, questions about images, completion as you type (`/v1/completions`),
+text embeddings for search (`/v1/embeddings`), shared custom LoRA models (`localist/<slug>`
+with optional server-side RAG), and direct hybrid collection search (`/hub/v1/collections/search`)
+all work. [DEVELOPERS.md](DEVELOPERS.md) has examples in Python, JavaScript, Swift and curl,
+the model names to ask for, and what to expect when Localist is busy.
 
 ## Help
 

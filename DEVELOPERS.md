@@ -214,6 +214,26 @@ the person has installed (they choose which ones):
 (`capabilities`), its `state` and whether it fits the Mac. You can also ask for an installed
 model by its full name, such as `lmstudio-community/granite-4.2-3b-MLX-4bit`.
 
+### Custom LoRA models and Collections
+
+When someone trains a custom domain model in **Teach your model** and enables **Share with coding
+apps**, it appears in `GET /v1/models` under its `localist/<slug>` ID (for example,
+`localist/payments-api`)—or `auto` routes to it automatically if they make it their default.
+
+- **Zero-reload hot-swap:** switching between a base model and any of its rank-16 LoRA adapters
+  hot-swaps the adapter weights onto the loaded base model in memory (`<100 ms`) without reloading
+  multi-gigabyte weights.
+- **Server-side RAG & standing instructions:** if the custom model has **Auto-ground with
+  collection (RAG)** enabled or custom system instructions configured, Localist automatically
+  retrieves the top matching passages via hybrid search (SQLite FTS5 BM25 + semantic embeddings)
+  and injects `<collection>` context before generating—so any OpenAI-compatible client gets both
+  fine-tuned behavior and up-to-date citations with zero client changes.
+- **Privacy gate:** custom models with **Share with coding apps** turned off return
+  `permission_required` (`403`) to external apps.
+- **Direct collection search (`POST /hub/v1/collections/search`):** tools and MCP servers can
+  query a shared collection's hybrid index directly by sending
+  `{"collection_id": "<uuid>", "query": "...", "limit": 6}` (returns `{"collection": "...", "hits": [...]}`).
+
 If nothing installed can do what you asked, you get `model_not_installed`. The person can then
 pick a suitable model in Localist.
 

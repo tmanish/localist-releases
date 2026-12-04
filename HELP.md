@@ -50,7 +50,7 @@ When you open the menu you see:
 
 ## The Localist window
 
-The window has five pages, listed on the left:
+The window has six pages, listed on the left:
 
 - **Cockpit.** The memory dial, speed and heat, the apps using Localist, the models on deck, and
   everything Localist did on its own. Open **Details** for a two-hour memory timeline and the
@@ -60,22 +60,27 @@ The window has five pages, listed on the left:
   to switch or **Cancel** to keep the current model. **Sleep** releases an idle model.
 - **Models.** The models on your Mac and the ones you can download. Choose **Use this one** to
   make a model the one apps get, or **Put to sleep** to free its memory. To remove a model, choose
-  **… → Remove Download**. The files move to the Trash. Its catalog card offers **Download**
+  **… → Remove Download**. The files move to the Trash. Catalog cards offer **Download**
   again, and emptying the Trash reclaims the disk space.
 - **Chat.** A longer conversation than the menu bar allows. Pick what you need done (everyday
-  help, looking at images, thinking it through, quick replies) and Localist picks the model. Drop
-  a document or an image onto the window, or click **+**, to ask about it: PDFs, Word and text
-  files are read on your Mac. A long one isn't cut off: Localist reads the parts that fit each
-  question, so you can ask about any chapter. With **Qwen3 Embedding** downloaded from the Models
-  page, on a Mac with 16 GB or more, it finds those parts by what they mean, not only by the words
-  they share with your question. The second menu picks a ready-made job, such as
-  **Proofread**, **Summarise** or **Explain simply**, or your own standing instructions. With
-  **Think it through**, the model's thinking is tucked under the answer; click it to read it.
-  Each answer has **Copy** and **Try again**, and your last 30 chats are under the clock button.
+  chat, looking at images, or thinking mode) and Localist picks the model—or pick any custom
+  model you trained in **Teach your model**. Toggle **Memory** to recall facts across chats, or
+  choose **Temporary chat** (`⇧⌘N`) to ask off the record. Drop a document or an image onto the
+  window, or click **+**, to ask about it: PDFs, Word and text files are read on your Mac. A long
+  one isn't cut off: Localist reads the parts that fit each question, so you can ask about any
+  chapter. With **Qwen3 Embedding** downloaded from the Models page, on a Mac with 16 GB or more,
+  it finds those parts by what they mean, not only by the words they share with your question.
+  With **Thinking mode**, the model's thinking is tucked under the answer; click it to read it.
+  Each answer has **Copy** and **Try again**, and your saved chats (30 by default, configurable in
+  Settings) are in the sidebar and under the clock button.
 - **Connected apps.** Which apps have used Localist, when, and how much.
+- **Teach your model.** Bring documents, system specifications, code repositories, or datasets
+  (CSV, TSV, JSONL) into a Collection for cited answers immediately, or train a custom LoRA
+  adapter on this Mac so the model permanently learns your domain and can be used in Chat and in
+  local coding apps.
 - **Settings.** Light or dark, Open at Login, waking the model as you start to ask, whether chats
-  are kept, updates, how much memory to leave for your other apps, how long an idle model stays
-  awake, and how long replies may be.
+  are kept and how many to retain, Memory settings and pinned notes, updates, how much memory to
+  leave for your other apps, how long an idle model stays awake, and how long replies may be.
 
 Closing the window keeps Localist running in the menu bar.
 
@@ -94,10 +99,8 @@ AI models need a lot of memory. Localist manages it for you, so you don't have t
   giving the memory back.
 - **Your apps come first.** If memory gets tight, the model steps aside. Requests wait and pick
   up again when there's room.
-- **It leaves room to spare.** A model never takes more than 60% of your memory, or all but
-  6 GB, whichever is smaller. That's a little under 10 GB on a 16 GB Mac.
-- **One model at a time.** If an app asks for a different model, Localist finishes the current
-  answer, then switches. Switching takes a few seconds.
+- **It leaves room to spare.** On a 16 GB Mac, models stay within 60% of memory (about 9.6 GB) so your other apps never starve. Macs with 24 GB, 32 GB, or 48 GB+ automatically scale up to 70–75% of memory with larger KV session caches and multi-model residency on 32 GB+ Macs, and you can tighten the reserve anytime in Settings.
+- **Smooth switching.** On 16–24 GB Macs Localist keeps one model loaded at a time (finishing the current answer before switching); 32 GB+ Macs can keep two models warm side by side.
 - **On battery or when your Mac is hot**, work that can wait is paused.
 
 When Localist does something on its own, the menu says why, for example "The model went to
@@ -116,7 +119,7 @@ The **Models** page downloads files from the [Hugging Face model directory](http
 2. Copy the publisher’s model page or its supported download repository URL. In Localist, open **Models → Add from link** and paste it.
 3. For a model outside the catalog, choose **Check compatibility**. The preview shows its download size and whether coding apps can use tool calls. Choose **Download** to install the reviewed version. You can also choose **Download** directly on a card.
 
-For **Inkling 2 Mini**, check the download size on its model card, download it, choose **Use this one**, and open **Chat**. In **Everyday help**, Inkling chooses whether to think before answering. Choose **Quick replies** for a direct answer. To ask about a screenshot or photo, choose **Add vision · 639 MB** on its model card. When **Sees images** appears, attach the image in Chat and ask your question. Choose **Remove vision download** in the card’s **…** menu to keep just the text model.
+For **Inkling 2 Mini**, check the download size on its model card, download it, choose **Use this one**, and open **Chat**. In **Everyday Chat**, Inkling chooses whether to think before answering; switch to **Thinking mode** to always think step by step. To ask about a screenshot or photo, choose **Add vision · 639 MB** on its model card. When **Sees images** appears, attach the image in Chat and ask your question. Choose **Remove vision download** in the card’s **…** menu to keep just the text model.
 
 Inkling shares its 2,048-token limit between your conversation, images and reply. Crop a screenshot to the area you want to read, especially when the text is small.
 
