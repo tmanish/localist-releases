@@ -47,9 +47,9 @@ other apps need the room. When it does something on its own, it tells you why.
 - **Remember across chats—or go off the record.** Local Memory indexes your past chats, pinned
   notes, documents, and images on the Neural Engine with `[m1]` citations and one-click forget,
   while **Temporary chat** (`⇧⌘N`) skips Memory, chat history, and disk caches completely.
-- **Use it from your coding app.** Point Xcode, VS Code, Zed or any app that speaks the OpenAI
-  format at Localist for chat, edits and completion as you type. [CODING.md](CODING.md) has the
-  steps.
+- **Use it from your coding app.** Point Claude Code, Xcode, VS Code, Zed or any app that speaks
+  the OpenAI or Anthropic Messages format at Localist for chat, agentic tool use, edits and
+  completion as you type. [CODING.md](CODING.md) has the steps.
 - **Choose your models.** Download others, switch which one apps get, and remove the ones you
   don't need.
 - **Get your memory back in one click.** Put the model to sleep whenever you like. It wakes
@@ -79,16 +79,19 @@ other apps need the room. When it does something on its own, it tells you why.
 
 ## Models
 
-The Models page pins **Best Pick** first, then lists tested chat models by measured output speed. A **Tested** badge means that exact variant ran in Localist on a 24 GB Apple silicon Mac. Untested models follow in order of published upstream MMLU-Pro accuracy where available. Each card shows its estimated fit. The catalog includes these tested models.
+The Models page pins **Best Pick** for your Mac's memory tier first (`16 GB`, `24 GB`, `32 GB+`, and `48 GB+`), then lists tested chat models by measured output speed across a 40-model catalog spanning Google, Alibaba, Mistral, Meta, NVIDIA, DeepSeek, IBM, Microsoft, Ornith, and Thinking Machines Lab. A **Tested** badge means that exact variant ran in Localist on a 24 GB Apple silicon Mac. Untested models follow in order of published upstream MMLU-Pro accuracy where available. Each card shows its estimated fit.
 
 | Model | Made by | Good at |
 |---|---|---|
-| Qwen 3.5 | Alibaba | Everyday questions, pictures, and careful step-by-step thinking. The default pick. |
-| Gemma 4 | Google | Writing, and questions about pictures. |
-| Granite 4 | IBM | Quick, focused answers and writing. The lightest of these. |
-| Ornith 1.5 | Ornith AI | Coding and work that takes many steps with tools. Text only. |
-| Nemotron 3.5 Bolt E4B | NVIDIA | Text chat and reasoning. |
-| Inkling 2 Mini | Thinking Machines Lab | New downloads use Q2 (9.14 GB) on 16 GB Macs and IQ3_XXS (11.66 GB) on Macs with 24 GB or more. Choose **Add vision · 639 MB** on the model card to ask about screenshots and photos. Text, images and the reply share 2,048 tokens. Memory is tight on a 16 GB Mac. |
+| Gemma 4 (E4B, 12B, 26B MoE, 31B) | Google | Writing, reasoning, tool calling, and questions about pictures. 12B is the default pick on 24 GB Macs. |
+| Qwen 3.5 & Qwen 3.8 (4B–35B) | Alibaba | Everyday questions, pictures, coding, and step-by-step thinking. 9B is the default on 16 GB Macs; 27B on 32 GB+ Macs. |
+| Ministral 3, Magistral & Devstral | Mistral | Fast chat, vision, structured reasoning, and multi-file software engineering agents (3B–24B). |
+| Llama 3.1, 3.2 & 3.3 | Meta | General-purpose instruction following, coding, and tool use from 3B up to 70B (48 GB+ Macs). |
+| Nemotron 3 Nano, Bolt & Cascade 2 | NVIDIA | High-throughput hybrid Mamba-MoE chat, reasoning, and long-context tool calling. |
+| DeepSeek-R1-Distill (8B, 14B, 32B) | DeepSeek | Dedicated chain-of-thought math, logic, and code reasoning. |
+| Granite 4 | IBM | Quick, focused answers and writing with a light memory footprint. |
+| Ornith 1.5 | Ornith AI | Coding and work that takes many steps with tools, with speculative decoding. Text only. |
+| Inkling 2 Mini | Thinking Machines Lab | New downloads use Q2 (9.14 GB) on 16 GB Macs and IQ3_XXS (11.66 GB) on Macs with 24 GB or more. Choose **Add vision · 639 MB** on the model card to ask about screenshots and photos. Text, images and the reply share 2,048 tokens. |
 | Qwen3 Embedding | Alibaba | Not a chat model: it finds the parts of long documents that answer a question. |
 
 Choose **Download** on a card, or browse Hugging Face and paste a supported model page
@@ -112,7 +115,7 @@ Localist pairs **local hybrid retrieval (RAG)** with **on-device LoRA fine-tunin
 
 ### 2. On-Device LoRA Fine-Tuning with Teacher Distillation
 
-- **MLX rank-16 LoRA adapters:** Fine-tunes Low-Rank Adaptation (**LoRA**) matrices (`rank = 16`, `scale = 2.0`, AdamW with `weightDecay = 0.01` and cosine warmup/decay) directly on Apple silicon Unified Memory across attention, Gated DeltaNet (GDN), and MLP projections on **Qwen 3.5** (4B & 9B) and **Granite 4**. Resulting adapters are compact (~20–45 MB) and stored separately from base weights.
+- **MLX rank-16 LoRA & DoRA adapters across 6 model families:** Fine-tunes Low-Rank Adaptation (**LoRA**) matrices (`rank = 16`, `scale = 2.0`, AdamW with `weightDecay = 0.01` and cosine warmup/decay) directly on Apple silicon Unified Memory across **Gemma 4** (12B & 31B), **Qwen 3 / 3.5 / 3.8** (4B–32B), **Ministral 3 & Devstral**, **Llama 3.1 / 3.2 / 3.3**, **DeepSeek-R1-Distill**, and **Granite 4**—automatically picking the best trainable base model for your Mac's RAM tier (`Qwen 3.5 9B` on 16 GB, `Gemma 4 12B` on 24 GB, `Qwen 3.8 27B` on 32 GB+). Resulting adapters are compact (~20–90 MB) and stored separately from base weights.
 - **Multi-stage domain curriculum:** Automatically extracts API contracts, endpoints, and schema definitions (`.spec`), code signatures (`.signature`), structural heading-to-body pairs (`.pair`), multi-column supervised dataset mappings (`.csv`/`.tsv`/`.jsonl`), and grounded synthetic Q&A—preserving `<think>…</think>` trajectories on reasoning models so chain-of-thought capability stays intact.
 - **Catastrophic-forgetting protection:** Before gradient updates, Localist scores training prompts against the frozen base model to capture teacher token log-probabilities, combining supervised cross-entropy on domain answers with teacher logit distillation (KL regularization) so general coding, instruction following, and tool calling don't degrade.
 - **Foreground-aware training:** Runs inside `LocalistService` with upfront duration, step, and adapter-size estimates. Training pauses on battery by default and automatically checkpoints and yields the GPU whenever foreground Chat needs to answer—resuming seamlessly from the last step afterward.
@@ -121,7 +124,7 @@ Localist pairs **local hybrid retrieval (RAG)** with **on-device LoRA fine-tunin
 
 - **First-class custom models:** Trained models appear at the top of **Models** under **Customized on this Mac** (`<Name> · Custom`) with trained/updated version stamps (`v1`, `v2`, …), optional standing system instructions, and side-by-side base vs. custom evaluation.
 - **Zero-reload hot-swap:** Switching between a base model and any of its custom adapters (`localist/<slug>`) swaps only the low-rank adapter tensors onto the already-loaded base weights in memory in `<100 ms`, keeping per-adapter KV prompt caches isolated.
-- **OpenAI API + server-side RAG:** Enable **Share with coding apps** on a custom model to serve `localist/<slug>` at `http://127.0.0.1:42042/v1/chat/completions` (Continue, Cline, Cursor, Zed, Xcode, or OpenAI SDKs)—or make it the default behind `auto`. When **Auto-ground with collection (RAG)** is enabled, Localist injects top hybrid-search `<collection>` passages and standing system instructions *server-side* on every API call, giving external coding agents both fine-tuned weights and live retrieval with zero client configuration. Apps can also query shared collections directly via `POST /hub/v1/collections/search`.
+- **OpenAI + Anthropic APIs & server-side RAG:** Enable **Share with coding apps** on a custom model to serve `localist/<slug>` at `http://127.0.0.1:42042/v1/chat/completions` and `http://127.0.0.1:42042/v1/messages` (Claude Code, Continue, Cline, Cursor, Zed, Xcode, or OpenAI and Anthropic SDKs)—or make it the default behind `auto`. When **Auto-ground with collection (RAG)** is enabled, Localist injects top hybrid-search `<collection>` passages and standing system instructions *server-side* on every API call, giving external coding agents both fine-tuned weights and live retrieval with zero client configuration. Apps can also query shared collections directly via `POST /hub/v1/collections/search`.
 
 ## Long-term Memory & Temporary Chat
 
@@ -168,17 +171,19 @@ You can make it ask first in Settings.
 ## For app makers
 
 Localist gives your app a capable AI model with no server to run, no API key and no cost per
-request, and your users' text never leaves their Mac. It understands the same chat format as
-the OpenAI API, at a local address:
+request, and your users' text never leaves their Mac. It speaks both the OpenAI Chat Completions
+API (`/v1/chat/completions`) and the Anthropic Messages API (`/v1/messages`), at one local address:
 
 ```
 http://127.0.0.1:42042/v1
 ```
 
-The official OpenAI SDKs for Python and JavaScript work as they are once you point them there,
-and so do most tools that let you set a custom server address. Streaming, tool calling, JSON
-that follows a schema, questions about images, completion as you type (`/v1/completions`),
-text embeddings for search (`/v1/embeddings`), shared custom LoRA models (`localist/<slug>`
+The official OpenAI and Anthropic SDKs for Python and JavaScript—as well as Claude Code—work as
+they are once you point them there, and so do tools that let you set a custom server address.
+Streaming, extended thinking, tool calling, JSON that follows a schema, questions about images,
+completion as you type (`/v1/completions`), text embeddings for search (`/v1/embeddings`),
+automatic Google TurboQuant long-context KV cache compression (`~2.6×` smaller KV memory),
+cross-session prefix cache sharing within your app, shared custom LoRA models (`localist/<slug>`
 with optional server-side RAG), and direct hybrid collection search (`/hub/v1/collections/search`)
 all work. [DEVELOPERS.md](DEVELOPERS.md) has examples in Python, JavaScript, Swift and curl,
 the model names to ask for, and what to expect when Localist is busy.

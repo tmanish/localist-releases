@@ -76,8 +76,9 @@ The window has six pages, listed on the left:
 - **Connected apps.** Which apps have used Localist, when, and how much.
 - **Teach your model.** Bring documents, system specifications, code repositories, or datasets
   (CSV, TSV, JSONL) into a Collection for cited answers immediately, or train a custom LoRA
-  adapter on this Mac so the model permanently learns your domain and can be used in Chat and in
-  local coding apps.
+  adapter on this Mac (across Gemma 4, Qwen 3 / 3.5 / 3.8, Ministral 3 / Devstral, Llama 3,
+  DeepSeek-R1-Distill, and Granite 4) so the model permanently learns your domain and can be used
+  in Chat and in local coding apps.
 - **Settings.** Light or dark, Open at Login, waking the model as you start to ask, whether chats
   are kept and how many to retain, Memory settings and pinned notes, updates, how much memory to
   leave for your other apps, how long an idle model stays awake, and how long replies may be.
@@ -111,7 +112,7 @@ To get the memory back right away, open the menu and choose **Put to sleep**.
 ## Models
 
 The **Models** page downloads files from the [Hugging Face model directory](https://huggingface.co/models).
-**Best Pick** stays first. **Tested in Localist** lists variants that ran on a 24 GB Apple silicon Mac. Chat speed is the median output tokens per second across three warm replies. An embedding model has its own task and follows the tested chat models.
+**Best Pick** stays first and adapts to your Mac's unified memory tier (for example, Qwen 3.5 9B on 16 GB Macs, Gemma 4 12B on 24 GB Macs, and Qwen 3.8 27B on 32 GB+ Macs). **Tested in Localist** lists variants that ran on a 24 GB Apple silicon Mac. Chat speed is the median output tokens per second across three warm replies. An embedding model has its own task and follows the tested chat models.
 
 **Untested in Localist** lists the remaining variants by published MMLU-Pro accuracy for their upstream models. Evaluation settings vary and quantization can change accuracy. Models without a recorded score follow the scored models. The fit badge uses the model size and context length. Cards give the approximate parameter count for the publisher’s model before quantization. Where the publisher distinguishes effective or active parameters, the card shows both counts. Download size and estimated memory are listed separately.
 

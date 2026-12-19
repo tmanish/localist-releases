@@ -1,8 +1,8 @@
 # Localist with Coding Apps
 
-Coding apps that can talk to an OpenAI-compatible server can use the model on your Mac through
-Localist. Your code stays on your Mac, and the coding app shares the model with everything else
-instead of loading its own.
+Coding apps that speak either the OpenAI format or the Anthropic Messages format can use the model
+on your Mac through Localist. Your code stays on your Mac, and the coding app shares the model with
+everything else instead of loading its own.
 
 ## The three things every app asks for
 
@@ -62,6 +62,22 @@ Add Localist under `language_models` in Zed's settings:
 ```
 
 When Zed asks for an API key, enter `localist`.
+
+## Claude Code & Anthropic tools
+
+Localist speaks the Anthropic Messages API (`POST /v1/messages`) natively, including streaming,
+extended thinking, base64 images, and multi-turn tool calls. Point Claude Code (or any Anthropic SDK
+tool) at Localist without a proxy:
+
+```bash
+ANTHROPIC_BASE_URL=http://127.0.0.1:42042 \
+ANTHROPIC_API_KEY=localist \
+claude --model auto
+```
+
+Claude model names (`claude-sonnet-*`, `claude-opus-*`, `claude-haiku-*`) automatically route to
+your active Localist model (`auto` or `fast`), or pass `auto` / `localist/<your-custom-model>`
+directly.
 
 ## Anything else
 

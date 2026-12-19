@@ -1,7 +1,8 @@
 # Localist for Developers
 
-Localist gives every app on the Mac a local AI model behind one address. It speaks the OpenAI
-Chat Completions format, so the OpenAI SDKs and most tools that let you set a custom server
+Localist gives every app on the Mac a local AI model behind one address. It speaks both the OpenAI
+Chat Completions format (`/v1/chat/completions`) and the Anthropic Messages format (`/v1/messages`),
+so the official OpenAI and Anthropic SDKs, Claude Code, and tools that let you set a custom server
 address work with it as they are. There's no account, no API key and no cost per request. And
 nothing your app sends leaves the Mac.
 
@@ -134,6 +135,30 @@ print()
 
 A sandboxed Mac app needs the Outgoing Connections (Client) capability to reach Localist.
 
+## Anthropic Messages API (`/v1/messages`)
+
+Tools and SDKs built for Anthropic work natively against `http://127.0.0.1:42042`:
+
+```python
+from anthropic import Anthropic
+
+client = Anthropic(
+    base_url="http://127.0.0.1:42042",
+    api_key="localist",
+    default_headers={"X-Localist-Client": "com.example.agent"},
+)
+
+msg = client.messages.create(
+    model="auto",  # claude-* model names also map automatically to auto / fast
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Explain unified memory in three bullet points."}],
+)
+print(msg.content[0].text)
+```
+
+Streaming (`thinking_delta`, `text_delta`, `input_json_delta`), `thinking` configuration, `tools` /
+`tool_use` / `tool_result`, and base64 `image` blocks all work on `POST /v1/messages`.
+
 ## Tools
 
 Describe functions the way you would for OpenAI. The model answers with a call for your app to
@@ -248,6 +273,7 @@ in Python and as an extra field in JavaScript.
 | `session_id` | A name for an ongoing conversation. Localist keeps its context ready, so the next turn can start sooner. |
 | `keep_warm_seconds` | Keeps the model awake this long after your request, instead of the usual five minutes. |
 | `reasoning` | Omit this option to let Inkling choose when to think. Its thinking streams as `reasoning_content` and its answer as `content`. Use `"off"` or the `fast` alias for a direct answer without a thinking block. Use `"on"` to request thinking on models that advertise it. |
+| `kv_compression` | `"auto"` (the default), `"turbo_balanced"`, `"turbo_memory"`, `"turbo_quality"`, `"affine_8bit"`, or `"off"`. In `"auto"`, Localist keeps FP16 KV caches for shorter chats and automatically compresses long contexts (`8,192+` tokens) or tight-memory sessions with Google TurboQuant (~2.6× smaller KV memory). |
 
 Every reply also carries an `x_hub` object: the model that answered (`resolved_model`), the name
 you asked for (`alias`), time to the first word (`ttft_ms`) and `tokens_per_second`.
@@ -300,7 +326,7 @@ least every ten seconds.
 - Ask for `max_tokens` when you only need a short answer. It'll save time.
 - `n` other than 1 isn't supported.
 - Every `POST` needs `Content-Type: application/json`.
-- A `session_id` belongs to your app. Another app using the same name gets its own conversation.
+- A `session_id` belongs to your app. Another app using the same name gets its own conversation. Within your own app, new sessions that share the same system prompt and tool definitions (64+ leading tokens) reuse the cached prefix automatically without re-prefilling it.
 - One app can have eight requests waiting; the ninth gets `busy`. A request can carry eight
   images of up to 50 megapixels each.
 - When a model isn't installed, the error's `action_url` (`localist://install?model=…`) opens
